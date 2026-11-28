@@ -135,7 +135,7 @@ def step_questions(case, kb):
             answer = st.radio(follow_ups[fact], ["unsure", "yes", "no"], horizontal=True, key=fact)
             case.set_fact(fact, answer, source="follow_up")
 
-    with st.expander("Optional"):
+    with st.expander("Optional: about you (used only to check fairness, never to decide the result)"):
         for fact in DEMOGRAPHICS:
             label = fact.replace("_", " ").title()
             case.set_fact(fact, st.selectbox(label, DEMOGRAPHICS[fact], key=fact))

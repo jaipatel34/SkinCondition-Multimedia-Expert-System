@@ -14,7 +14,6 @@ Ward A, et al. JAMA Netw Open. 2024. doi:10.1001/jamanetworkopen.2024.46615
 | ringworm_-1204349630028029673.png | -1204349630028029673 | Tinea | 1.00 |  |
 | ringworm_-4343637859112366862.png | -4343637859112366862 | Tinea | 1.00 | FST5 |
 | ringworm_-521328877742525221.png | -521328877742525221 | Tinea | 1.00 | FST3 |
-| suspicious_spot_5397033694952403460.png | 5397033694952403460 | Epidermal nevus | 1.00 | NONE_IDENTIFIED |
 | suspicious_spot_6833735103241008862.png | 6833735103241008862 | Melanocytic Nevus | 0.57 | FST2 |
 | suspicious_spot_4211028498970634596.png | 4211028498970634596 | Melanocytic Nevus | 0.55 | FST3 |
 | actinic_damage_or_carcinoma_-3448855933106024508.png | -3448855933106024508 | Basal Cell Carcinoma | 0.67 |  |
