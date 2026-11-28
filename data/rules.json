@@ -1,0 +1,354 @@
+{
+  "version": "1.3",
+  "reviewed_by": "Saim Shaikh (domain expert) - accepted",
+  "certainty_combination": "Each condition is scored by its highest matched CF; all conditions tied for the highest CF are shown.",
+  "rules": [
+    {
+      "id": "R1",
+      "name": "Acne pattern",
+      "conditions": [
+        {
+          "fact": "lesion_types",
+          "op": "includes_any",
+          "value": [
+            "blackheads",
+            "whiteheads"
+          ]
+        },
+        {
+          "fact": "lesion_types",
+          "op": "includes_any",
+          "value": [
+            "pimples"
+          ]
+        },
+        {
+          "fact": "locations",
+          "op": "includes_any",
+          "value": [
+            "face",
+            "chest",
+            "back"
+          ]
+        }
+      ],
+      "conclusion": "acne",
+      "cf": 0.7,
+      "priority": "normal",
+      "explanation": "Blackheads or whiteheads appear together with pimples on the face, chest, or back, which is the typical acne pattern.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R2",
+      "name": "Contact reaction",
+      "conditions": [
+        {
+          "fact": "lesion_types",
+          "op": "includes_any",
+          "value": [
+            "rash"
+          ]
+        },
+        {
+          "fact": "symptoms",
+          "op": "includes_any",
+          "value": [
+            "itching"
+          ]
+        },
+        {
+          "fact": "new_contact_item",
+          "op": "equals",
+          "value": "yes"
+        },
+        {
+          "fact": "rash_follows_contact_area",
+          "op": "equals",
+          "value": "yes"
+        }
+      ],
+      "conclusion": "contact_dermatitis",
+      "cf": 0.75,
+      "priority": "normal",
+      "explanation": "An itchy rash started after contact with a new item (such as a watchband) and stays where that item touched the skin.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R3",
+      "name": "Multiple colors",
+      "conditions": [
+        {
+          "fact": "lesion_types",
+          "op": "includes_any",
+          "value": [
+            "mole",
+            "flat_spot",
+            "solid_nodule"
+          ]
+        },
+        {
+          "fact": "colors",
+          "op": "count_at_least",
+          "value": 2,
+          "among": [
+            "brown",
+            "black",
+            "tan",
+            "red",
+            "white",
+            "blue"
+          ]
+        }
+      ],
+      "conclusion": "potential_malignancy",
+      "cf": 0.8,
+      "priority": "high",
+      "explanation": "A mole or spot has more than one shade (brown, black, tan, red, white, or blue). Uneven color is the 'C' in the ABCDE warning signs.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R4",
+      "name": "Ring-shaped patch",
+      "conditions": [
+        {
+          "fact": "lesion_types",
+          "op": "includes_any",
+          "value": [
+            "round_patch"
+          ]
+        },
+        {
+          "fact": "ring_raised_scaly_edge",
+          "op": "equals",
+          "value": "yes"
+        },
+        {
+          "fact": "ring_clearer_center",
+          "op": "equals",
+          "value": "yes"
+        }
+      ],
+      "conclusion": "ringworm",
+      "cf": 0.8,
+      "priority": "normal",
+      "explanation": "A round patch has a raised, scaly edge and a clearer center, the classic ring shape of a fungal infection.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R5",
+      "name": "Recent change",
+      "conditions": [
+        {
+          "any_of": [
+            {
+              "fact": "changed_recently",
+              "op": "equals",
+              "value": "yes"
+            },
+            {
+              "all_of": [
+                {
+                  "fact": "lesion_types",
+                  "op": "includes_any",
+                  "value": [
+                    "mole",
+                    "flat_spot",
+                    "solid_nodule"
+                  ]
+                },
+                {
+                  "fact": "symptoms",
+                  "op": "includes_any",
+                  "value": [
+                    "growth",
+                    "darkening"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": "potential_malignancy",
+      "cf": 0.9,
+      "priority": "high",
+      "explanation": "The spot has recently changed in size, shape, or color, or a mole or spot is growing or getting darker. Change over time is the 'E' (Evolving) in the ABCDE warning signs.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R6",
+      "name": "Stands out (ugly duckling)",
+      "conditions": [
+        {
+          "fact": "stands_out",
+          "op": "equals",
+          "value": "yes"
+        }
+      ],
+      "conclusion": "suspicious_spot",
+      "cf": 0.85,
+      "priority": "high",
+      "explanation": "The spot looks different from the other spots on the skin. Dermatologists call this the 'ugly duckling' sign.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R7",
+      "name": "Irregular spot in sun-exposed area",
+      "conditions": [
+        {
+          "fact": "locations",
+          "op": "includes_any",
+          "value": [
+            "face",
+            "scalp",
+            "ears",
+            "neck",
+            "arms",
+            "hands"
+          ]
+        },
+        {
+          "fact": "irregular_pattern",
+          "op": "equals",
+          "value": "yes"
+        }
+      ],
+      "conclusion": "actinic_damage_or_carcinoma",
+      "cf": 0.65,
+      "priority": "normal",
+      "explanation": "The spot is in an area that gets a lot of sun and has an irregular pattern, which points to sun damage.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R8",
+      "name": "Rough, scaly texture",
+      "conditions": [
+        {
+          "fact": "texture",
+          "op": "includes_any",
+          "value": [
+            "scaly",
+            "crusty",
+            "rough"
+          ]
+        }
+      ],
+      "conclusion": "actinic_keratosis_or_scc",
+      "cf": 0.7,
+      "priority": "normal",
+      "explanation": "The spot feels scaly, crusty, or rough like sandpaper, which is typical of actinic keratosis or squamous cell carcinoma.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R9",
+      "name": "Bleeding or open sore (urgent)",
+      "conditions": [
+        {
+          "fact": "surface",
+          "op": "includes_any",
+          "value": [
+            "bleeding",
+            "oozing",
+            "open_sore",
+            "blistering"
+          ]
+        }
+      ],
+      "conclusion": "urgent",
+      "cf": 0.95,
+      "priority": "urgent",
+      "explanation": "The surface is bleeding, oozing, open, or blistering. This needs to be checked by a doctor promptly.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R10",
+      "name": "Facial redness or visible blood vessels",
+      "conditions": [
+        {
+          "fact": "surface",
+          "op": "includes_any",
+          "value": [
+            "visible_blood_vessels",
+            "redness"
+          ]
+        },
+        {
+          "fact": "locations",
+          "op": "includes_any",
+          "value": [
+            "face"
+          ]
+        }
+      ],
+      "conclusion": "rosacea_vascular",
+      "cf": 0.75,
+      "priority": "normal",
+      "explanation": "Ongoing redness or small visible blood vessels on the face point to a vascular pattern such as rosacea.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R11",
+      "name": "Itching, burning, or pain",
+      "conditions": [
+        {
+          "fact": "symptoms",
+          "op": "includes_any",
+          "value": [
+            "itching",
+            "burning",
+            "pain",
+            "tenderness"
+          ]
+        }
+      ],
+      "conclusion": "inflamed_skin",
+      "cf": 0.4,
+      "priority": "low",
+      "explanation": "The area itches, burns, or hurts, which shows the skin is inflamed or irritated. This is weak evidence on its own.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    },
+    {
+      "id": "R12",
+      "name": "Firm bump with central scale",
+      "conditions": [
+        {
+          "fact": "lesion_types",
+          "op": "includes_any",
+          "value": [
+            "solid_nodule"
+          ]
+        },
+        {
+          "fact": "surface",
+          "op": "includes_any",
+          "value": [
+            "central_scale"
+          ]
+        }
+      ],
+      "conclusion": "nodular_growth",
+      "cf": 0.6,
+      "priority": "normal",
+      "explanation": "The spot is a firm, solid bump with scale in the middle, which should be looked at by a doctor.",
+      "source": "Milestone 2 rule set (drafted for review by S. Shaikh)",
+      "expert_review": "accepted"
+    }
+  ],
+  "changes": [
+    "R3: now only applies to moles, flat spots, and firm bumps (v1.0 also fired on red-and-white ringworm patches, TC03).",
+    "R10: now requires the face (v1.0 'redness' anywhere outranked acne on the back, TC15, and tied with contact dermatitis, TC02).",
+    "v1.2 (engine, rules unchanged): scoring now follows the execution flow. Each condition uses its highest matched CF instead of CF1 + CF2 * (1 - CF1), and every condition tied for the highest CF is reported.",
+    "v1.3 R5: also fires when a mole, flat spot, or firm bump is growing or getting darker (the 'Growth of Affected Area' and 'Darkening' symptoms from Milestone 2). Limited to spots so a spreading rash or ringworm is not flagged."
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "care_levels": {
+    "home_care": {
+      "label": "Home care",
+      "color": "green",
+      "advice": "This can usually be managed at home. See a doctor if it lasts more than 2 weeks or gets worse."
+    },
+    "see_doctor": {
+      "label": "Schedule a doctor visit",
+      "color": "orange",
+      "advice": "Make an appointment with a doctor or dermatologist in the next few weeks."
+    },
+    "see_doctor_soon": {
+      "label": "See a doctor soon",
+      "color": "red",
+      "advice": "Book a dermatologist visit as soon as possible. Warning signs like these should be checked by a professional."
+    },
+    "urgent": {
+      "label": "Seek care promptly",
+      "color": "red",
+      "advice": "Contact a doctor or urgent care promptly. Do not wait for this to go away on its own."
+    }
+  },
+  "conditions": {
+    "acne": {
+      "name": "Acne",
+      "description": "Clogged pores that cause blackheads, whiteheads, and pimples, most often on the face, chest, and back.",
+      "care_level": "home_care",
+      "next_steps": [
+        "Wash gently twice a day with a mild cleanser.",
+        "Try over-the-counter benzoyl peroxide or salicylic acid.",
+        "Avoid picking or squeezing spots."
+      ],
+      "media": [
+        "acne_-141393122114413977.png",
+        "acne_-3106778686281302656.png",
+        "acne_-5482041191223063337.png"
+      ]
+    },
+    "contact_dermatitis": {
+      "name": "Contact dermatitis",
+      "description": "An itchy rash caused by touching something the skin reacts to, such as metal, a new soap, or a plant.",
+      "care_level": "home_care",
+      "next_steps": [
+        "Stop using or touching the suspected item.",
+        "Use a cool compress and fragrance-free moisturizer.",
+        "Ask a pharmacist about over-the-counter hydrocortisone cream."
+      ],
+      "media": [
+        "contact_dermatitis_-1493032202640361702.png",
+        "contact_dermatitis_-2420670963295906064.png",
+        "contact_dermatitis_-2478721943889381514.png"
+      ]
+    },
+    "ringworm": {
+      "name": "Ringworm (tinea)",
+      "description": "A common fungal skin infection that forms a ring-shaped patch with a raised, scaly edge.",
+      "care_level": "home_care",
+      "next_steps": [
+        "Use an over-the-counter antifungal cream for 2 to 4 weeks.",
+        "Keep the area clean and dry.",
+        "Do not share towels; check pets for patches."
+      ],
+      "media": [
+        "ringworm_-1204349630028029673.png",
+        "ringworm_-4343637859112366862.png",
+        "ringworm_-521328877742525221.png"
+      ]
+    },
+    "potential_malignancy": {
+      "name": "Warning signs of skin cancer",
+      "description": "The spot shows ABCDE warning signs such as several colors or recent change. Only a doctor can tell if it is cancer.",
+      "care_level": "see_doctor_soon",
+      "next_steps": [
+        "Book a dermatologist appointment soon.",
+        "Take a dated photo now to track changes.",
+        "Protect the area from the sun."
+      ],
+      "media": []
+    },
+    "suspicious_spot": {
+      "name": "Suspicious spot",
+      "description": "A spot that looks different from the person's other spots (the 'ugly duckling' sign). It should be checked by a doctor.",
+      "care_level": "see_doctor",
+      "next_steps": [
+        "Schedule a skin check with a doctor.",
+        "Note when you first noticed the spot."
+      ],
+      "media": [
+        "suspicious_spot_5397033694952403460.png",
+        "suspicious_spot_6833735103241008862.png",
+        "suspicious_spot_4211028498970634596.png"
+      ]
+    },
+    "actinic_damage_or_carcinoma": {
+      "name": "Actinic damage or carcinoma",
+      "description": "An irregular spot in an area that gets a lot of sun. It may be sun damage or an early skin cancer, so a doctor should check it.",
+      "care_level": "see_doctor_soon",
+      "next_steps": [
+        "Book a dermatologist visit soon.",
+        "Use SPF 30+ sunscreen daily.",
+        "Take a dated photo to track changes."
+      ],
+      "media": [
+        "actinic_damage_or_carcinoma_-3448855933106024508.png",
+        "actinic_damage_or_carcinoma_-5333701821708746677.png",
+        "actinic_damage_or_carcinoma_-1449778248329382586.png"
+      ]
+    },
+    "actinic_keratosis_or_scc": {
+      "name": "Actinic keratosis or squamous cell",
+      "description": "A rough, scaly, or crusty spot, usually caused by years of sun. Some of these can become squamous cell skin cancer.",
+      "care_level": "see_doctor",
+      "next_steps": [
+        "Schedule a doctor visit to check the spot.",
+        "Use SPF 30+ sunscreen daily.",
+        "Wear hats and long sleeves outdoors."
+      ],
+      "media": [
+        "actinic_keratosis_or_scc_-2051529073502780670.png",
+        "actinic_keratosis_or_scc_-8115629007813437794.png",
+        "actinic_keratosis_or_scc_6610442252642332209.png"
+      ]
+    },
+    "rosacea_vascular": {
+      "name": "Rosacea / vascular pattern",
+      "description": "Ongoing redness and small visible blood vessels, usually on the cheeks and nose.",
+      "care_level": "see_doctor",
+      "next_steps": [
+        "Avoid triggers like heat, spicy food, and alcohol.",
+        "Use gentle skin products and sunscreen.",
+        "A doctor can prescribe treatment if it bothers you."
+      ],
+      "media": [
+        "rosacea_vascular_-527175009317631950.png",
+        "rosacea_vascular_-8383395647445023205.png",
+        "rosacea_vascular_1253335730598037146.png"
+      ]
+    },
+    "inflamed_skin": {
+      "name": "Inflamed or irritated skin",
+      "description": "The skin is itchy, burning, or painful. This is a general sign of irritation, not a specific condition.",
+      "care_level": "home_care",
+      "next_steps": [
+        "Use a fragrance-free moisturizer.",
+        "Avoid scratching and harsh soaps.",
+        "See a doctor if it lasts more than 2 weeks."
+      ],
+      "media": [
+        "inflamed_skin_-1079717215777778516.png",
+        "inflamed_skin_-130215202506383973.png",
+        "inflamed_skin_-1440607007617551864.png"
+      ]
+    },
+    "nodular_growth": {
+      "name": "Firm skin growth",
+      "description": "A solid, firm bump, sometimes with scale in the middle. A doctor should examine it.",
+      "care_level": "see_doctor",
+      "next_steps": [
+        "Schedule a doctor visit to have the bump examined.",
+        "Do not try to remove it yourself."
+      ],
+      "media": [
+        "nodular_growth_-5618669967128742094.png",
+        "nodular_growth_1390688762385568471.png",
+        "nodular_growth_2860837253004146979.png"
+      ]
+    },
+    "urgent": {
+      "name": "Needs prompt medical attention",
+      "description": "Bleeding, oozing, open sores, or blistering can mean infection or a serious problem.",
+      "care_level": "urgent",
+      "next_steps": [
+        "Contact a doctor or urgent care promptly.",
+        "Keep the area clean and covered.",
+        "Go to the emergency room if you also have a fever or the area spreads fast."
+      ],
+      "media": [
+        "urgent_-1542593210179870498.png",
+        "urgent_-2288801710625587400.png",
+        "urgent_-5262973559808529720.png"
+      ]
+    }
+  }
+}

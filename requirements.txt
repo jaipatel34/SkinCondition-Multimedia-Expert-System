@@ -1,0 +1,6 @@
+streamlit>=1.42
+opencv-python-headless>=4.8
+numpy>=1.26
+pandas>=2.0
+pytest>=8.0
+google-cloud-storage>=2.0   # only used if the plain HTTPS download of SCIN is blocked
