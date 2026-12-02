@@ -4,13 +4,13 @@ __pycache__/
 .venv/
 
 # Testing and evaluation (not used by the app)
-tests/
-evaluate.py
-demo.py
-docs/
+#tests/
+#evaluate.py
+#demo.py
+#docs/
 
 # SCIN download script and its cache
-tools/
+#tools/
 scin_cache/
 
 # Old rules version and project notes
@@ -21,3 +21,4 @@ DEMO_VIDEO_SCRIPT.md
 # Editor settings
 .vscode/
 .idea/
+

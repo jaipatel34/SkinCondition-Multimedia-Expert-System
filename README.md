@@ -33,4 +33,6 @@ python demo.py TC04 tests/sample_images/scin_sample_1.png   # end-to-end run in 
 
 - All images come from the **SCIN dataset** (Google Research, https://github.com/google-research-datasets/scin), downloaded by `tools/fetch_scin.py`. No images are generated. Read the SCIN Data Use License before sharing the app, never try to identify contributors, and keep `data/reference_images/ATTRIBUTION.md`.
 - If a condition shows "0 images" when you run the script, check the printed list of dermatologist labels and adjust `LABEL_PATTERNS` in `tools/fetch_scin.py`.
-- Rule changes go in `data/rules.json` only; no code changes are needed. `data/rules_v1.0.json` keeps the Milestone 2 version for comparison.
+- Rule changes go in `data/rules.json` only 
+
+

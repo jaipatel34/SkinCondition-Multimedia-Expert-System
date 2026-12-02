@@ -1,0 +1,403 @@
+{
+  "note": "Synthetic questionnaire cases. Each expected result is what the domain expert would conclude.",
+  "cases": [
+    {
+      "id": "TC01",
+      "title": "Acne on the face",
+      "facts": {
+        "lesion_types": [
+          "pimples",
+          "blackheads"
+        ],
+        "locations": [
+          "face"
+        ],
+        "duration": "1 to 6 months"
+      },
+      "expected_status": "ok",
+      "expected_top": "acne"
+    },
+    {
+      "id": "TC02",
+      "title": "Itchy rash under a new watchband",
+      "facts": {
+        "lesion_types": [
+          "rash"
+        ],
+        "symptoms": [
+          "itching"
+        ],
+        "surface": [
+          "redness"
+        ],
+        "locations": [
+          "wrist"
+        ],
+        "duration": "Less than 1 week",
+        "new_contact_item": "yes",
+        "rash_follows_contact_area": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "contact_dermatitis"
+    },
+    {
+      "id": "TC03",
+      "title": "Scaly ring with white scale on the arm",
+      "facts": {
+        "lesion_types": [
+          "round_patch"
+        ],
+        "texture": [
+          "raised",
+          "scaly"
+        ],
+        "colors": [
+          "red",
+          "white"
+        ],
+        "symptoms": [
+          "itching"
+        ],
+        "locations": [
+          "arms"
+        ],
+        "duration": "1 to 4 weeks",
+        "ring_raised_scaly_edge": "yes",
+        "ring_clearer_center": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "ringworm"
+    },
+    {
+      "id": "TC04",
+      "title": "Multi-colored, changing, irregular mole",
+      "facts": {
+        "lesion_types": [
+          "mole"
+        ],
+        "colors": [
+          "brown",
+          "black",
+          "blue"
+        ],
+        "locations": [
+          "back"
+        ],
+        "duration": "More than 6 months",
+        "changed_recently": "yes",
+        "irregular_pattern": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "potential_malignancy"
+    },
+    {
+      "id": "TC05",
+      "title": "Single-color mole that is growing",
+      "facts": {
+        "lesion_types": [
+          "mole"
+        ],
+        "colors": [
+          "brown"
+        ],
+        "locations": [
+          "legs"
+        ],
+        "duration": "More than 6 months",
+        "changed_recently": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "potential_malignancy"
+    },
+    {
+      "id": "TC06",
+      "title": "Mole that looks different from the others",
+      "facts": {
+        "lesion_types": [
+          "mole"
+        ],
+        "colors": [
+          "brown"
+        ],
+        "locations": [
+          "chest"
+        ],
+        "duration": "More than 6 months",
+        "changed_recently": "no",
+        "stands_out": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "suspicious_spot"
+    },
+    {
+      "id": "TC07",
+      "title": "Rough, scaly spot on the face",
+      "facts": {
+        "lesion_types": [
+          "flat_spot"
+        ],
+        "texture": [
+          "rough",
+          "scaly"
+        ],
+        "colors": [
+          "pink",
+          "tan"
+        ],
+        "locations": [
+          "face"
+        ],
+        "duration": "1 to 6 months",
+        "irregular_pattern": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "actinic_keratosis_or_scc"
+    },
+    {
+      "id": "TC08",
+      "title": "Facial redness with visible vessels",
+      "facts": {
+        "lesion_types": [
+          "rash"
+        ],
+        "surface": [
+          "redness",
+          "visible_blood_vessels"
+        ],
+        "symptoms": [
+          "burning"
+        ],
+        "locations": [
+          "face"
+        ],
+        "duration": "More than 6 months"
+      },
+      "expected_status": "ok",
+      "expected_top": "rosacea_vascular"
+    },
+    {
+      "id": "TC09",
+      "title": "Firm bump with scale in the middle",
+      "facts": {
+        "lesion_types": [
+          "solid_nodule"
+        ],
+        "texture": [
+          "raised"
+        ],
+        "surface": [
+          "central_scale"
+        ],
+        "locations": [
+          "arms"
+        ],
+        "duration": "1 to 6 months"
+      },
+      "expected_status": "ok",
+      "expected_top": "nodular_growth"
+    },
+    {
+      "id": "TC10",
+      "title": "Bleeding mole (red flag)",
+      "facts": {
+        "lesion_types": [
+          "mole"
+        ],
+        "colors": [
+          "brown",
+          "black"
+        ],
+        "surface": [
+          "bleeding"
+        ],
+        "locations": [
+          "back"
+        ],
+        "duration": "More than 6 months",
+        "changed_recently": "yes"
+      },
+      "expected_status": "urgent",
+      "expected_top": "urgent"
+    },
+    {
+      "id": "TC11",
+      "title": "Oozing open sore with fever (red flag)",
+      "facts": {
+        "lesion_types": [
+          "rash"
+        ],
+        "surface": [
+          "oozing",
+          "open_sore"
+        ],
+        "other_symptoms": [
+          "fever"
+        ],
+        "locations": [
+          "legs"
+        ],
+        "duration": "Less than 1 week"
+      },
+      "expected_status": "urgent",
+      "expected_top": "urgent"
+    },
+    {
+      "id": "TC12",
+      "title": "Plain tan spot, every answer unsure",
+      "facts": {
+        "lesion_types": [
+          "flat_spot"
+        ],
+        "colors": [
+          "tan"
+        ],
+        "locations": [
+          "legs"
+        ],
+        "duration": "1 to 4 weeks",
+        "changed_recently": "unsure",
+        "stands_out": "unsure",
+        "irregular_pattern": "unsure"
+      },
+      "expected_status": "insufficient_info",
+      "expected_top": null
+    },
+    {
+      "id": "TC13",
+      "title": "Possible ring, but follow-ups answered unsure",
+      "facts": {
+        "lesion_types": [
+          "round_patch"
+        ],
+        "texture": [
+          "flaky"
+        ],
+        "symptoms": [
+          "itching"
+        ],
+        "locations": [
+          "legs"
+        ],
+        "duration": "1 to 4 weeks",
+        "ring_raised_scaly_edge": "unsure",
+        "ring_clearer_center": "unsure"
+      },
+      "expected_status": "ok",
+      "expected_top": "inflamed_skin",
+      "expected_low_confidence": true
+    },
+    {
+      "id": "TC14",
+      "title": "Itchy rash with no new contact",
+      "facts": {
+        "lesion_types": [
+          "rash"
+        ],
+        "symptoms": [
+          "itching"
+        ],
+        "locations": [
+          "legs"
+        ],
+        "duration": "1 to 4 weeks",
+        "new_contact_item": "no",
+        "rash_follows_contact_area": "no"
+      },
+      "expected_status": "ok",
+      "expected_top": "inflamed_skin",
+      "expected_low_confidence": true
+    },
+    {
+      "id": "TC15",
+      "title": "Acne on the back with redness",
+      "facts": {
+        "lesion_types": [
+          "pimples",
+          "whiteheads"
+        ],
+        "surface": [
+          "redness"
+        ],
+        "locations": [
+          "back"
+        ],
+        "duration": "1 to 6 months"
+      },
+      "expected_status": "ok",
+      "expected_top": "acne"
+    },
+    {
+      "id": "TC16",
+      "title": "Blistering rash after touching a plant (poison ivy)",
+      "facts": {
+        "lesion_types": [
+          "rash"
+        ],
+        "symptoms": [
+          "itching"
+        ],
+        "surface": [
+          "blistering"
+        ],
+        "locations": [
+          "legs"
+        ],
+        "duration": "Less than 1 week",
+        "new_contact_item": "yes",
+        "rash_follows_contact_area": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "contact_dermatitis"
+    },
+    {
+      "id": "TC17",
+      "title": "Itchy red rash on the face after a new face cream (tie)",
+      "facts": {
+        "lesion_types": [
+          "rash"
+        ],
+        "symptoms": [
+          "itching"
+        ],
+        "surface": [
+          "redness"
+        ],
+        "locations": [
+          "face"
+        ],
+        "duration": "Less than 1 week",
+        "new_contact_item": "yes",
+        "rash_follows_contact_area": "yes"
+      },
+      "expected_status": "ok",
+      "expected_top": "contact_dermatitis",
+      "expected_tied": [
+        "contact_dermatitis",
+        "rosacea_vascular"
+      ]
+    },
+    {
+      "id": "TC18",
+      "title": "Mole on the back that is getting darker and bigger",
+      "facts": {
+        "lesion_types": [
+          "mole"
+        ],
+        "colors": [
+          "brown"
+        ],
+        "symptoms": [
+          "growth",
+          "darkening"
+        ],
+        "locations": [
+          "back"
+        ],
+        "duration": "More than 6 months",
+        "changed_recently": "unsure"
+      },
+      "expected_status": "ok",
+      "expected_top": "potential_malignancy"
+    }
+  ]
+}
