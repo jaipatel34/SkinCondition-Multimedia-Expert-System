@@ -111,11 +111,18 @@ def test_low_confidence_flag(engine):
     assert result.top == ("inflamed_skin", 0.4) and result.low_confidence
 
 
-@pytest.mark.parametrize("tc", [c for c in CASES if c["id"] != "TC16"], ids=lambda c: c["id"])
+@pytest.mark.parametrize("tc", CASES, ids=lambda c: c["id"])
 def test_expert_cases(engine, tc):
+    if tc["expected_status"] == "missing_answers":
+        assert make_case(**tc["facts"]).validate_answers()       # blocked before inference
+        return
     result = engine.evaluate(make_case(**tc["facts"]))
     assert result.status == tc["expected_status"]
     assert (result.top[0] if result.top else None) == tc["expected_top"]
+    if "expected_low_confidence" in tc:
+        assert result.low_confidence == tc["expected_low_confidence"]
+    if "rule" in tc:
+        assert tc["rule"] in [r.id for r in result.fired_rules]
     if "expected_tied" in tc:
         assert sorted(c for c, _ in result.tied_top) == sorted(tc["expected_tied"])
     else:
@@ -123,8 +130,8 @@ def test_expert_cases(engine, tc):
 
 
 def test_tie_for_highest_cf_reports_every_tied_condition(kb, engine):
-    tc = next(c for c in CASES if c["id"] == "TC17")
-    result = engine.evaluate(make_case(**tc["facts"]))
+    # Itchy red rash on the face after a new face cream: R2 and R10 both fire at 0.75.
+    result = engine.evaluate(make_case(**{'lesion_types': ['rash'], 'symptoms': ['itching'], 'surface': ['redness'], 'locations': ['face'], 'duration': 'Less than 1 week', 'new_contact_item': 'yes', 'rash_follows_contact_area': 'yes'}))
     assert result.is_tie and result.tied_top == [("contact_dermatitis", 0.75), ("rosacea_vascular", 0.75)]
     exp = ExplanationBuilder(kb).build_explanation(result)
     assert exp["headline"].startswith("Tied for most likely: Contact dermatitis and Rosacea")
@@ -140,10 +147,10 @@ def test_no_tie_shows_single_condition(kb, engine):
     assert len(ExplanationBuilder(kb).build_explanation(result)["conditions"]) == 1
 
 
-@pytest.mark.xfail(reason="Known limitation: R9 treats any blistering as urgent, including poison ivy (TC16)")
-def test_tc16_poison_ivy_blisters(engine):
-    tc = next(c for c in CASES if c["id"] == "TC16")
-    assert engine.evaluate(make_case(**tc["facts"])).top[0] == "contact_dermatitis"
+@pytest.mark.xfail(reason="Known limitation: R9 treats any blistering as urgent, including poison ivy")
+def test_poison_ivy_blisters(engine):
+    # Blistering rash after touching a plant: should be contact dermatitis, but R9 makes it urgent.
+    assert engine.evaluate(make_case(**{'lesion_types': ['rash'], 'symptoms': ['itching'], 'surface': ['blistering'], 'locations': ['legs'], 'duration': 'Less than 1 week', 'new_contact_item': 'yes', 'rash_follows_contact_area': 'yes'})).top[0] == "contact_dermatitis"
 
 
 # ---------- ExplanationBuilder ----------
@@ -161,8 +168,11 @@ def test_explanation_lists_fired_rules_and_media(kb, engine):
 
 
 def test_every_ranked_condition_has_a_short_description(kb, engine):
-    tc = next(c for c in CASES if c["id"] == "TC03")          # ringworm, with two runner-up conditions
-    result = engine.evaluate(make_case(**tc["facts"]))
+    # Scaly, itchy ring: ringworm first, with two runner-up conditions.
+    result = engine.evaluate(make_case(lesion_types=["round_patch"], texture=["raised", "scaly"],
+                                       colors=["red", "white"], symptoms=["itching"], locations=["arms"],
+                                       duration="1 to 4 weeks", ring_raised_scaly_edge="yes",
+                                       ring_clearer_center="yes"))
     explainer = ExplanationBuilder(kb)
     rows = explainer.summarize_matches(result)
     assert len(rows) == 3 and all(r["description"] == kb.get_condition(r["id"])["description"] for r in rows)

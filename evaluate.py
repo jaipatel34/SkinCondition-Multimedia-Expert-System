@@ -33,7 +33,15 @@ def run(rules_file: str = "rules.json") -> dict:
 
     rows = []
     for tc in CASES:
-        result = engine.evaluate(build_case(tc["facts"]))
+        case = build_case(tc["facts"])
+        if tc["expected_status"] == "missing_answers":
+            # The app blocks these before inference: validate_answers() must list what is missing.
+            problems = case.validate_answers()
+            rows.append({"id": tc["id"], "title": tc["title"], "expected": "missing_answers",
+                         "got": "missing_answers" if problems else "accepted", "cf": None, "tied": None,
+                         "runner_up": None, "rules": [], "missing": problems, "passed": bool(problems)})
+            continue
+        result = engine.evaluate(case)
         top = result.top[0] if result.top else None
         passed = result.status == tc["expected_status"] and top == tc["expected_top"]
         if "expected_low_confidence" in tc:
