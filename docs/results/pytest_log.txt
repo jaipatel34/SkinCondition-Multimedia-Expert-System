@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
-rootdir: /home/claude/z1/SkinCondition-Multimedia-Expert-System
+rootdir: /Users/jai04/OneDrive/Documents/GitHub/SkinCondition-Multimedia-Expert-System
 plugins: platformdirs-4.13.5, anyio-4.15.1
 collecting ... collected 52 items
 
