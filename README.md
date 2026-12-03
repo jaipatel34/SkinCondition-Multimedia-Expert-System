@@ -26,7 +26,7 @@ python demo.py TC04 tests/sample_images/scin_sample_1.png   # end-to-end run in 
 | `core/explanation_builder.py` | 5. Explanation and Output | `summarize_matches()`, `build_explanation()`, `select_media()`, `render_html()` |
 | `core/case.py` | Shared core | `Case.set_fact()`, `get_facts()`, `validate_answers()` |
 | `core/questions.py` | UI support | Question text, options, and follow-up triggers |
-| `tests/` | Testing | Unit tests, headless app test, 18 expert test cases |
+| `tests/` | Testing | Unit tests, headless app test, 13 expert test cases |
 | `tools/fetch_scin.py` | Assets | Downloads reference photos and test photos from the SCIN dataset |
 
 ## Before real use

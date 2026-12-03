@@ -1,0 +1,186 @@
+{
+  "rules_file": "rules.json",
+  "cases": [
+    {
+      "id": "TC01",
+      "title": "Pimples, blackheads, face",
+      "expected": "acne",
+      "got": "acne",
+      "cf": 0.7,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC02",
+      "title": "Rash, itching, new product, contact area",
+      "expected": "contact_dermatitis",
+      "got": "contact_dermatitis",
+      "cf": 0.75,
+      "tied": null,
+      "runner_up": [
+        "inflamed_skin",
+        0.4
+      ],
+      "rules": [
+        "R2",
+        "R11"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC03",
+      "title": "Multiple lesion shades (brown, black, tan, red)",
+      "expected": "potential_malignancy",
+      "got": "potential_malignancy",
+      "cf": 0.8,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC04",
+      "title": "Ring-shaped patch, raised/scaly edge, clear center",
+      "expected": "ringworm",
+      "got": "ringworm",
+      "cf": 0.8,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC05",
+      "title": "Recent change in a mole",
+      "expected": "potential_malignancy",
+      "got": "potential_malignancy",
+      "cf": 0.9,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC06",
+      "title": "Visually unusual spot",
+      "expected": "suspicious_spot",
+      "got": "suspicious_spot",
+      "cf": 0.85,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R6"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC07",
+      "title": "Sun-exposed area with irregular pattern",
+      "expected": "actinic_damage_or_carcinoma",
+      "got": "actinic_damage_or_carcinoma",
+      "cf": 0.65,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R7"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC08",
+      "title": "Rough/scaly texture in sun-exposed area",
+      "expected": "actinic_keratosis_or_scc",
+      "got": "actinic_keratosis_or_scc",
+      "cf": 0.7,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R8"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC09",
+      "title": "Bleeding or open surface",
+      "expected": "urgent",
+      "got": "urgent",
+      "cf": 0.95,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R9"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC10",
+      "title": "Facial redness and visible blood vessels",
+      "expected": "rosacea_vascular",
+      "got": "rosacea_vascular",
+      "cf": 0.75,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R10"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC11",
+      "title": "Persistent itching, burning, pain, or tenderness",
+      "expected": "inflamed_skin",
+      "got": "inflamed_skin",
+      "cf": 0.4,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R11"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC12",
+      "title": "Firm nodule with central scale",
+      "expected": "nodular_growth",
+      "got": "nodular_growth",
+      "cf": 0.6,
+      "tied": null,
+      "runner_up": null,
+      "rules": [
+        "R12"
+      ],
+      "passed": true
+    },
+    {
+      "id": "TC13",
+      "title": "Missing required answers",
+      "expected": "missing_answers",
+      "got": "missing_answers",
+      "cf": null,
+      "tied": null,
+      "runner_up": null,
+      "rules": [],
+      "missing": [
+        "Please answer: duration",
+        "Please answer: locations"
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "accuracy": 1.0,
+  "inference_ms_mean": 0.012,
+  "inference_ms_p95": 0.014,
+  "image_ms_mean": 12.4
+}
