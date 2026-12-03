@@ -10,8 +10,8 @@ A rule-based expert system that takes skin photos plus questionnaire answers, ru
 pip install -r requirements.txt
 python tools/fetch_scin.py        # one time: downloads real reference photos from SCIN
 python -m streamlit run app.py              # opens the app at http://localhost:8501
-python -m pytest -v               # 55 tests + 1 known-limitation test (xfail); photo tests need fetch_scin first
-python evaluate.py                # 18 expert test cases: accuracy and speed
+python -m pytest -v               # 51 tests + 1 known-limitation test (a fail)
+python evaluate.py                # 13 expert test cases: accuracy and speed
 python demo.py TC04 tests/sample_images/scin_sample_1.png   # end-to-end run in the terminal, saves an HTML report
 ```
 
